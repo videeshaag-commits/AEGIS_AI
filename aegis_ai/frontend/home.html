@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600')
+center/cover fixed;
+
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+/* Glass Effect */
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.1);
+box-shadow:0 8px 32px rgba(0,0,0,.2);
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 40px;
+border-radius:25px;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:45px;
+font-weight:700;
+color:#4ade80;
+}
+
+.right{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.language{
+padding:10px 15px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,.15);
+color:white;
+font-size:15px;
+}
+
+.language option{
+color:black;
+}
+
+/* HERO */
+
+.hero{
+padding:50px;
+border-radius:25px;
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:65px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:22px;
+color:#f1f1f1;
+}
+
+/* GRID */
+
+.dashboard{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.card{
+padding:25px;
+border-radius:25px;
+transition:.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h2{
+color:#4ade80;
+margin-bottom:15px;
+}
+
+.card p{
+font-size:18px;
+line-height:1.5;
+}
+
+/* WEATHER */
+
+.weather{
+background:rgba(22,163,74,.75);
+}
+
+.weather h1{
+font-size:70px;
+margin:20px 0;
+}
+
+/* ALERTS */
+
+.alert-section{
+padding:30px;
+border-radius:25px;
+margin-bottom:120px;
+}
+
+.alert-title{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.alerts{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+gap:15px;
+}
+
+.alert{
+padding:20px;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+}
+
+
+.right{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.notification{
+position:relative;
+width:50px;
+height:50px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:24px;
+cursor:pointer;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+border-radius:50%;
+}
+
+.badge{
+
+position:absolute;
+
+top:8px;
+right:8px;
+
+width:18px;
+height:18px;
+
+background:#ef4444;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:10px;
+font-weight:600;
+color:white;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+
+position:fixed;
+bottom:0;
+left:0;
+
+width:100%;
+height:85px;
+
+background:rgba(0,0,0,.6);
+
+backdrop-filter:blur(20px);
+
+display:flex;
+justify-content:space-around;
+align-items:center;
+
+z-index:999;
+}
+
+.bottom-nav a{
+text-decoration:none;
+color:white;
+font-size:14px;
+text-align:center;
+}
+
+.scan-btn{
+
+width:75px;
+height:75px;
+
+background:#16a34a;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+
+margin-top:-40px;
+
+border:5px solid rgba(255,255,255,.15);
+
+box-shadow:0 0 25px rgba(22,163,74,.7);
+}
+
+/* AI FLOAT */
+
+.ai-btn{
+
+position:fixed;
+
+right:25px;
+bottom:110px;
+
+width:65px;
+height:65px;
+
+border-radius:50%;
+
+background:#16a34a;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:28px;
+
+cursor:pointer;
+
+box-shadow:0 0 20px rgba(22,163,74,.8);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.logo{
+font-size:30px;
+}
+
+.navbar{
+padding:20px;
+}
+
+}
+.card{
+cursor:pointer;
+transition:0.3s ease;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 30px rgba(74,222,128,0.3);
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar glass">
+
+<div class="logo">
+🌱 Aegis'AI
+</div>
+
+<div class="right">
+
+<div id="welcomeText">
+Welcome Farmer 👨‍🌾
+</div>
+
+<select id="languageSelect" class="language">
+    <option value="en">English</option>
+    <option value="kn">ಕನ್ನಡ</option>
+    <option value="hi">हिंदी</option>
+    <option value="te">తెలుగు</option>
+    <option value="ta">தமிழ்</option>
+</select>
+ <div class="card glass"
+onclick="window.location.href='alert.html'"
+style="cursor:pointer;">
+
+🚨 Alerts
+
+
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<div class="hero glass">
+
+<h1>Smart Agriculture Dashboard</h1>
+
+<p>
+Monitor crops, soil health, irrigation,
+diseases, weather updates and AI
+recommendations in one place.
+</p>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+<div class="card weather"
+onclick="window.location.href='weather.html'"
+style="cursor:pointer;">
+<h2 id="weatherTitle">    Today's Weather</h2>
+<h1 id="weatherTemp">--°C</h1>
+<p id="weatherCondition">Loading...</p>
+</div>
+
+<div class="card glass"
+onclick="window.location.href='crop diagnosis.html'"
+style="cursor:pointer;">
+
+<h2 id="cropTitle">🌾 Crop Diagnosis</h2>
+
+<p>
+Upload crop images and detect diseases instantly.
+</p>
+
+</div>
+
+<div class="card glass"
+onclick="window.location.href='soilhealth.html'">
+<h2 id="soilTitle">🌱 Soil Health</h2>
+<p>Analyze nutrients and receive fertilizer suggestions.</p>
+</div>
+
+<div class="card glass"
+onclick="window.location.href='smartirragation.html'">
+<h2 id="irrigationTitle">💧 Smart Irrigation</h2>
+<p>Monitor soil moisture and water requirements.</p>
+</div>
+
+<div class="card glass"
+onclick="window.location.href='pestdetection.html'">
+<h2 id="pestTitle">🐛 Pest Detection</h2>
+<p>Identify pests and receive treatment advice.</p>
+</div>
+<div class="card glass"
+onclick="window.location.href='yieldprediction.html'"
+style="cursor:pointer;">
+
+<h2 id="yeildTitle">🌾 Yield Prediction</h2>
+
+<p>
+Predict crop yield, production and profit using AI.
+</p>
+
+
+</div>
+
+<div class="card glass"
+onclick="window.location.href='marketprice.html'">
+<h2 id="marketTitle">📈 Market Prices</h2>
+<p>Track real-time crop prices and market trends.</p>
+</div>
+
+<div class="card glass"
+onclick="window.location.href='ai-assistant-voice.html'">
+<h2 id="assistantTitle">🤖 AI Assistant</h2>
+<p>Get farming guidance from your AI assistant.</p>
+</div>
+
+<div class="card glass"
+onclick="window.location.href='sustainability.html'">
+<h2 id="sustainabilityTitle">🌍 Sustainability</h2>
+<p>Track eco-friendly farming practices and impact.</p>
+</div>
+
+</div>
+
+<!-- ALERTS -->
+
+<div class="alert-section glass">
+
+<div class="alert-title">
+<h2>AI Smart Alerts</h2>
+<h3>View All</h3>
+</div>
+
+<div
+class="alerts"
+id="alertsContainer">
+
+</div>
+</div>
+
+<!-- AI BUTTON -->
+
+<div class="ai-btn" id="aiBtn">
+    🤖
+</div>
+
+<script>
+document.getElementById("aiBtn").addEventListener("click", function() {
+    window.location.href = "chatbox.html";
+});
+</script>
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+
+<a href="home.html">
+🏠<br>Home
+</a>
+
+<a href="farm.html">
+🌾<br>Farm
+</a>
+
+<a href="fertilizer.html">
+🧪<br>Fertilizer Recommendation
+</a>
+
+<a href="farmMonitoring.html">
+🚜<br>Farm Monitoring
+</a>
+
+<div class="scan-btn"
+onclick="window.location.href='crop diagnosis.html'"
+style="cursor:pointer;">
+📷
+</div>
+
+<a href="cropcalendar.html">
+📅<br>Crop Calendar
+</a>
+
+<a href="analytic.html">
+📈<br>Analytics
+</a>
+
+<a href="community.html">
+👥<br>Community
+</a>
+
+<a href="profile.html">
+👤<br>Profile
+</a>
+
+</div>
+<script>
+
+async function loadWeather(){
+
+try{
+
+const response =
+await fetch(
+"http://localhost:8000/api/weather/"
+);
+
+const result =
+await response.json();
+
+document.getElementById(
+"weatherTemp"
+).innerHTML =
+result.temperature + "°C";
+
+document.getElementById(
+"weatherCondition"
+).innerHTML =
+result.condition + " | 📍 " + result.location;
+
+}catch(error){
+
+console.error(error);
+
+document.getElementById(
+"weatherCondition"
+).innerHTML =
+"Weather unavailable";
+
+}
+
+}
+async function loadAlerts(){
+
+try{
+
+const response =
+await fetch(
+"http://localhost:8000/api/alerts/"
+);
+
+const result =
+await response.json();
+
+const container =
+document.getElementById(
+"alertsContainer"
+);
+
+container.innerHTML = "";
+
+if(result.status === "success"){
+
+if(result.alerts.length === 0){
+
+container.innerHTML =
+`
+<div class="alert">
+✅ No active alerts
+</div>
+`;
+
+return;
+
+}
+
+result.alerts.forEach(alert=>{
+
+container.innerHTML +=
+`
+<div class="alert">
+🚨 ${alert.alert}
+</div>
+`;
+
+});
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}
+
+loadWeather();
+loadAlerts();
+
+
+
+
+
+document.getElementById("languageSelect").addEventListener("change", function () {
+
+    const lang = this.value;
+
+    if(lang === "kn"){
+        document.getElementById("welcomeText").innerText = "ಸ್ವಾಗತ ರೈತ 👨‍🌾";
+    }
+    else if(lang === "hi"){
+        document.getElementById("welcomeText").innerText = "स्वागत किसान 👨‍🌾";
+    }
+    else if(lang === "te"){
+        document.getElementById("welcomeText").innerText = "స్వాగత రైతు 👨‍🌾";
+    }
+    else if(lang === "ta"){
+        document.getElementById("welcomeText").innerText = "வரவேற்கிறோம் விவசாயி 👨‍🌾";
+    }
+    else{
+        document.getElementById("welcomeText").innerText = "Welcome Farmer 👨‍🌾";
+    }
+
+});
+</script><script>
+
+const translations = {
+
+    en: {
+        welcome: "Welcome Farmer 👨‍🌾",
+        title: "Smart Agriculture Dashboard",
+        desc: "Monitor crops, soil health, irrigation, diseases, weather updates and AI recommendations in one place.",
+        weather: "Today's Weather",
+        crop: "🌾 Crop Diagnosis",
+        soil: "🌱 Soil Health",
+        irrigation: "💧 Smart Irrigation",
+        pest: "🐛 Pest Detection",
+        yield: "🌾 Yield Prediction",
+        market: "📈 Market Prices",
+        assistant: "🤖 AI Assistant",
+        sustainability: "🌍 Sustainability"
+    },
+
+    kn: {
+        welcome: "ಸ್ವಾಗತ ರೈತ 👨‍🌾",
+        title: "ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+        desc: "ಬೆಳೆಗಳು, ಮಣ್ಣಿನ ಆರೋಗ್ಯ, ನೀರಾವರಿ ಮತ್ತು ಹವಾಮಾನ ಮಾಹಿತಿಯನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಿ.",
+        weather: "ಇಂದಿನ ಹವಾಮಾನ",
+        crop: "🌾 ಬೆಳೆ ರೋಗ ಪತ್ತೆ",
+        soil: "🌱 ಮಣ್ಣಿನ ಆರೋಗ್ಯ",
+        irrigation: "💧 ಸ್ಮಾರ್ಟ್ ನೀರಾವರಿ",
+        pest: "🐛 ಕೀಟ ಪತ್ತೆ",
+        yield: "🌾 ಉತ್ಪಾದನೆ ಮುನ್ಸೂಚನೆ",
+        market: "📈 ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು",
+        assistant: "🤖 AI ಸಹಾಯಕ",
+        sustainability: "🌍 ಸುಸ್ಥಿರ ಕೃಷಿ"
+    },
+
+    hi: {
+        welcome: "स्वागत किसान 👨‍🌾",
+        title: "स्मार्ट कृषि डैशबोर्ड",
+        desc: "फसलों, मिट्टी, सिंचाई, रोगों और मौसम की जानकारी प्राप्त करें।",
+        weather: "आज का मौसम",
+        crop: "🌾 फसल रोग पहचान",
+        soil: "🌱 मिट्टी स्वास्थ्य",
+        irrigation: "💧 स्मार्ट सिंचाई",
+        pest: "🐛 कीट पहचान",
+        yield: "🌾 उपज भविष्यवाणी",
+        market: "📈 बाजार मूल्य",
+        assistant: "🤖 एआई सहायक",
+        sustainability: "🌍 टिकाऊ कृषि"
+    },
+
+    te: {
+        welcome: "స్వాగత రైతు 👨‍🌾",
+        title: "స్మార్ట్ వ్యవసాయ డాష్‌బోర్డ్",
+        desc: "పంటలు, నేల ఆరోగ్యం, నీటిపారుదల మరియు వాతావరణ సమాచారాన్ని పర్యవేక్షించండి.",
+        weather: "ఈరోజు వాతావరణం",
+        crop: "🌾 పంట వ్యాధి గుర్తింపు",
+        soil: "🌱 నేల ఆరోగ్యం",
+        irrigation: "💧 స్మార్ట్ నీటిపారుదల",
+        pest: "🐛 పురుగు గుర్తింపు",
+        yield: "🌾 దిగుబడి అంచనా",
+        market: "📈 మార్కెట్ ధరలు",
+        assistant: "🤖 AI సహాయకుడు",
+        sustainability: "🌍 స్థిరమైన వ్యవసాయం"
+    },
+
+    ta: {
+        welcome: "வரவேற்கிறோம் விவசாயி 👨‍🌾",
+        title: "ஸ்மார்ட் வேளாண்மை டாஷ்போர்டு",
+        desc: "பயிர்கள், மண் ஆரோக்கியம், பாசனம் மற்றும் வானிலை தகவல்களை கண்காணிக்கவும்.",
+        weather: "இன்றைய வானிலை",
+        crop: "🌾 பயிர் நோய் கண்டறிதல்",
+        soil: "🌱 மண் ஆரோக்கியம்",
+        irrigation: "💧 ஸ்மார்ட் பாசனம்",
+        pest: "🐛 பூச்சி கண்டறிதல்",
+        yield: "🌾 விளைச்சல் கணிப்பு",
+        market: "📈 சந்தை விலைகள்",
+        assistant: "🤖 AI உதவியாளர்",
+        sustainability: "🌍 நிலையான விவசாயம்"
+    }
+};
+
+function changeLanguage(lang){
+
+    document.getElementById("welcomeText").innerText =
+    translations[lang].welcome;
+
+    document.getElementById("dashboardTitle").innerText =
+    translations[lang].title;
+
+    document.getElementById("dashboardDesc").innerText =
+    translations[lang].desc;
+
+    document.getElementById("weatherTitle").innerText =
+    translations[lang].weather;
+
+    document.getElementById("cropTitle").innerText =
+    translations[lang].crop;
+
+    document.getElementById("soilTitle").innerText =
+    translations[lang].soil;
+
+    document.getElementById("irrigationTitle").innerText =
+    translations[lang].irrigation;
+
+    document.getElementById("pestTitle").innerText =
+    translations[lang].pest;
+
+    document.getElementById("yieldTitle").innerText =
+    translations[lang].yield;
+
+    document.getElementById("marketTitle").innerText =
+    translations[lang].market;
+
+    document.getElementById("assistantTitle").innerText =
+    translations[lang].assistant;
+
+    document.getElementById("sustainabilityTitle").innerText =
+    translations[lang].sustainability;
+}
+
+document.getElementById("languageSelect")
+.addEventListener("change", function(){
+
+    const lang = this.value;
+
+    localStorage.setItem("language", lang);
+
+    changeLanguage(lang);
+});
+
+window.onload = function(){
+
+    const savedLang =
+    localStorage.getItem("language") || "en";
+
+    document.getElementById("languageSelect").value =
+    savedLang;
+
+    changeLanguage(savedLang);
+};
+
+</script>
+
+
+
+
+
+<script src="js/language.js"></script>
+</body>
+</html>

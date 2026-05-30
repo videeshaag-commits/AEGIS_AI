@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI - Crop Calendar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+rgba(0,0,0,.55),
+rgba(0,0,0,.55)
+),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854");
+
+background-size:cover;
+background-position:center;
+min-height:100vh;
+padding:30px;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+/* Navbar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:35px;
+font-weight:700;
+color:#4ade80;
+}
+
+.language{
+padding:10px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,.15);
+color:white;
+outline:none;
+}
+
+.language option{
+color:black;
+}
+
+/* Header */
+
+.header{
+padding:35px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:45px;
+color:#4ade80;
+margin-bottom:10px;
+}
+
+.header p{
+color:#ddd;
+}
+
+/* Form */
+
+.form-container{
+padding:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.input-group{
+display:flex;
+flex-direction:column;
+}
+
+label{
+margin-bottom:8px;
+font-weight:600;
+}
+
+input,
+select{
+padding:14px;
+border:none;
+outline:none;
+border-radius:12px;
+background:rgba(255,255,255,.15);
+color:white;
+font-size:15px;
+}
+
+option{
+color:black;
+}
+
+.btn{
+width:100%;
+margin-top:25px;
+padding:15px;
+background:#16a34a;
+border:none;
+border-radius:12px;
+color:white;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#15803d;
+}
+
+/* Result */
+
+.result{
+display:none;
+margin-top:25px;
+padding:25px;
+}
+
+.result h2{
+color:#4ade80;
+margin-bottom:20px;
+}
+
+.timeline-card{
+background:rgba(255,255,255,.08);
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+font-size:17px;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.logo{
+font-size:28px;
+}
+
+.header h1{
+font-size:32px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+
+<div class="logo">
+🌱 Aegis'AI
+</div>
+
+<select class="language">
+<option>English</option>
+<option>ಕನ್ನಡ</option>
+<option>हिन्दी</option>
+<option>తెలుగు</option>
+<option>தமிழ்</option>
+</select>
+
+</div>
+
+<div class="header glass">
+
+<h1>📅 Crop Calendar</h1>
+
+<p>
+Track crop growth stages and estimated harvest date
+</p>
+
+</div>
+
+<div class="form-container glass">
+
+<div class="grid">
+
+<div class="input-group">
+<label>Select Crop</label>
+<select id="crop">
+<option value="120">Rice (120 Days)</option>
+<option value="100">Maize (100 Days)</option>
+<option value="140">Wheat (140 Days)</option>
+<option value="90">Tomato (90 Days)</option>
+<option value="300">Sugarcane (300 Days)</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Sowing Date</label>
+<input type="date" id="sowingDate">
+</div>
+
+</div>
+
+<button class="btn" onclick="generateCalendar()">
+Generate Calendar
+</button>
+
+<div class="result glass" id="result">
+
+<h2>🌾 Crop Timeline</h2>
+
+<div id="timeline"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function addDays(date, days){
+
+let result = new Date(date);
+
+result.setDate(
+result.getDate() + days
+);
+
+return result.toLocaleDateString();
+
+}
+
+function generateCalendar(){
+
+let cropDays =
+parseInt(
+document.getElementById("crop").value
+);
+
+let sowing =
+document.getElementById("sowingDate").value;
+
+if(!sowing){
+
+alert("Please select a sowing date");
+
+return;
+
+}
+
+let sowDate = new Date(sowing);
+
+let germination =
+addDays(sowDate,7);
+
+let vegetative =
+addDays(sowDate,30);
+
+let flowering =
+addDays(sowDate,60);
+
+let harvest =
+addDays(sowDate,cropDays);
+
+document.getElementById("result").style.display =
+"block";
+
+document.getElementById("timeline").innerHTML =
+
+`
+<div class="timeline-card">
+🌱 <b>Sowing Date</b><br>
+${sowDate.toLocaleDateString()}
+</div>
+
+<div class="timeline-card">
+🌿 <b>Germination Stage</b><br>
+${germination}
+</div>
+
+<div class="timeline-card">
+🍃 <b>Vegetative Growth</b><br>
+${vegetative}
+</div>
+
+<div class="timeline-card">
+🌼 <b>Flowering Stage</b><br>
+${flowering}
+</div>
+
+<div class="timeline-card">
+🚜 <b>Expected Harvest Date</b><br>
+${harvest}
+</div>
+
+`;
+
+}
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+
+</script>
+
+</body>
+</html>
+```

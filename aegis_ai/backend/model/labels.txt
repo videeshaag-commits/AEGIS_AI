@@ -1,0 +1,9 @@
+0 grapes
+1 apple_scab
+2 blueberry_healthy
+3 cherry_healthy
+4 corn_maize_cersospora
+5 corn_healthy
+6 corn_common_rust
+7 grape_healthy
+8 grape___black_rot

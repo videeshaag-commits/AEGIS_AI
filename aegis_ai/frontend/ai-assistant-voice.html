@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis'AI Voice Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600')
+center/cover fixed;
+
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:25px;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:20px;
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+color:#4ade80;
+}
+
+.right{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.language{
+padding:10px;
+border:none;
+border-radius:10px;
+background:white;
+color:black;
+font-weight:600;
+}
+
+.notification{
+font-size:24px;
+cursor:pointer;
+}
+
+.hero{
+padding:30px;
+margin-bottom:20px;
+}
+
+.hero h1{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+.chat-container{
+padding:20px;
+margin-bottom:120px;
+}
+
+.chat-box{
+height:450px;
+overflow-y:auto;
+padding:15px;
+}
+
+.message{
+padding:15px;
+margin-bottom:12px;
+border-radius:15px;
+max-width:80%;
+}
+
+.user{
+background:#16a34a;
+margin-left:auto;
+}
+
+.ai{
+background:rgba(255,255,255,.15);
+}
+
+.input-area{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+input{
+flex:1;
+padding:15px;
+border:none;
+outline:none;
+border-radius:12px;
+font-size:15px;
+}
+
+button{
+padding:15px 20px;
+border:none;
+border-radius:12px;
+background:#16a34a;
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.voice-btn{
+position:fixed;
+right:25px;
+bottom:110px;
+
+width:70px;
+height:70px;
+
+border-radius:50%;
+
+background:#16a34a;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:32px;
+
+cursor:pointer;
+
+box-shadow:0 0 20px rgba(22,163,74,.8);
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:80px;
+
+background:rgba(0,0,0,.6);
+
+backdrop-filter:blur(20px);
+
+display:flex;
+justify-content:space-around;
+align-items:center;
+}
+
+.scan-btn{
+width:70px;
+height:70px;
+
+background:#16a34a;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+
+margin-top:-35px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+
+<div class="logo">
+🤖 Aegis'AI
+</div>
+
+<div class="right">
+
+<select class="language">
+<option>English</option>
+<option>ಕನ್ನಡ</option>
+<option>हिन्दी</option>
+<option>తెలుగు</option>
+<option>தமிழ்</option>
+</select>
+
+<div class="notification">
+🔔
+</div>
+
+</div>
+
+</div>
+
+<div class="hero glass">
+
+<h1>🎤 AI Voice Assistant</h1>
+
+<p>
+Ask farming questions using voice or text.
+</p>
+
+</div>
+
+<div class="chat-container glass">
+
+<div class="chat-box" id="chatBox">
+
+<div class="message ai">
+Hello Farmer 👨‍🌾<br>
+How can I help you today?
+</div>
+
+</div>
+
+<div class="input-area">
+
+<input
+type="text"
+id="userInput"
+placeholder="Ask about crops, pests, irrigation...">
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+</div>
+
+<div
+class="voice-btn"
+onclick="startVoice()">
+
+🎤
+
+</div>
+
+<div class="bottom-nav">
+
+<div>
+🏠<br>Home
+</div>
+
+<div>
+🌾<br>Farm
+</div>
+
+<div class="scan-btn">
+🤖
+</div>
+
+<div>
+👥<br>Community
+</div>
+
+<div>
+👤<br>Profile
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+const input =
+document.getElementById("userInput");
+
+const chatBox =
+document.getElementById("chatBox");
+
+if(input.value.trim()===""){
+return;
+}
+
+chatBox.innerHTML += `
+<div class="message user">
+${input.value}
+</div>
+`;
+
+let response =
+getAIResponse(input.value);
+
+chatBox.innerHTML += `
+<div class="message ai">
+${response}
+</div>
+`;
+
+chatBox.scrollTop =
+chatBox.scrollHeight;
+
+input.value = "";
+
+}
+
+function getAIResponse(text){
+
+text = text.toLowerCase();
+
+if(text.includes("rice")){
+return "🌾 Rice grows best in moist soil with regular irrigation.";
+}
+
+if(text.includes("pest")){
+return "🐛 Check affected leaves and use neem oil for natural pest control.";
+}
+
+if(text.includes("irrigation")){
+return "💧 Irrigate early morning to reduce water loss.";
+}
+
+if(text.includes("soil")){
+return "🌱 Maintain pH between 6 and 7 for most crops.";
+}
+
+if(text.includes("fertilizer")){
+return "🌿 Use balanced NPK fertilizer according to soil test results.";
+}
+
+return "🤖 I understand your question. Backend AI integration will provide advanced answers later.";
+
+}
+
+
+function startVoice(){
+
+    if(!('webkitSpeechRecognition' in window)){
+        alert("Voice recognition not supported");
+        return;
+    }
+
+    const recognition =
+    new webkitSpeechRecognition();
+
+    recognition.lang = "en-US";
+    recognition.start();
+
+    recognition.onresult = async function(event){
+
+        const speech =
+        event.results[0][0].transcript;
+
+        document.getElementById("userInput").value =
+        speech;
+
+        const response = await fetch(
+            "http://127.0.0.1:5000/chat",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    message:speech
+                })
+            }
+        );
+
+        const data =
+        await response.json();
+
+        addMessage(speech,"user");
+        addMessage(data.reply,"ai");
+
+    };
+
+}
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+</script>
+
+</body>
+</html>

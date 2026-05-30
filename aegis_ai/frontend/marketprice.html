@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis'AI - Market Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600')
+center/cover fixed;
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:25px;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:20px;
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+color:#4ade80;
+}
+
+.right{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.language{
+padding:10px;
+border:none;
+border-radius:10px;
+background:white;
+color:black;
+font-weight:600;
+}
+
+.hero{
+padding:30px;
+margin-bottom:20px;
+}
+
+.hero h1{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+.form-card{
+padding:30px;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+color:#4ade80;
+font-weight:600;
+}
+
+select{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:white;
+color:black;
+font-weight:600;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:none;
+border-radius:15px;
+background:#16a34a;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+.result{
+display:none;
+padding:30px;
+margin-bottom:120px;
+}
+
+.price{
+font-size:60px;
+font-weight:bold;
+text-align:center;
+color:#4ade80;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.card{
+padding:20px;
+}
+
+.card h3{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:80px;
+background:rgba(0,0,0,.6);
+display:flex;
+justify-content:space-around;
+align-items:center;
+backdrop-filter:blur(20px);
+}
+
+.scan-btn{
+width:70px;
+height:70px;
+border-radius:50%;
+background:#16a34a;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+margin-top:-35px;
+}
+
+.ai-btn{
+position:fixed;
+right:20px;
+bottom:100px;
+width:60px;
+height:60px;
+border-radius:50%;
+background:#16a34a;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+}
+
+@media(max-width:768px){
+.logo{
+font-size:24px;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+<div class="logo">📈 Aegis'AI</div>
+
+<div class="right">
+<select class="language">
+<option>English</option>
+<option>ಕನ್ನಡ</option>
+<option>हिन्दी</option>
+<option>తెలుగు</option>
+</select>
+
+<div style="font-size:24px;">🔔</div>
+</div>
+</div>
+
+<div class="hero glass">
+<h1>📈 Market Intelligence System</h1>
+<p>Analyze market prices and selling opportunities using AI.</p>
+</div>
+
+<div class="form-card glass">
+
+<h2>Market Analysis</h2>
+<br>
+
+<div class="grid">
+
+<div>
+<label>🌾 Crop</label>
+<select id="crop">
+<option>Rice</option>
+<option>Maize</option>
+<option>Ragi</option>
+<option>Groundnut</option>
+<option>Sugarcane</option>
+</select>
+</div>
+
+<div>
+<label>📍 State</label>
+<select id="state">
+<option>Karnataka</option>
+<option>Tamil Nadu</option>
+<option>Kerala</option>
+<option>Andhra Pradesh</option>
+</select>
+</div>
+
+<div>
+<label>🏙 District</label>
+<select id="district">
+<option>Mysore</option>
+<option>Mandya</option>
+<option>Hassan</option>
+<option>Tumkur</option>
+</select>
+</div>
+
+</div>
+
+<button onclick="analyzeMarket()">
+Analyze Market
+</button>
+
+</div>
+
+<div class="result glass" id="result">
+
+<h2 style="text-align:center;">Market Prediction</h2>
+
+<div class="price" id="price">
+₹0
+</div>
+
+<p style="text-align:center;">Per Quintal</p>
+
+<div class="cards">
+
+<div class="card glass">
+<h3>📈 Future Price</h3>
+<p id="futurePrice">₹3500</p>
+</div>
+
+<div class="card glass">
+<h3>🔥 Demand</h3>
+<p id="demand">High</p>
+</div>
+
+<div class="card glass">
+<h3>💰 Profit Potential</h3>
+<p id="profit">Excellent</p>
+</div>
+
+<div class="card glass">
+<h3>🕒 Best Selling Time</h3>
+<p id="time">Next 2 Weeks</p>
+</div>
+
+</div>
+
+<br>
+
+<div class="card glass">
+<h3>🤖 AI Recommendation</h3>
+<p id="recommendation">
+Hold crop for better market price.
+</p>
+</div>
+
+</div>
+
+<div class="ai-btn">🤖</div>
+
+<div class="bottom-nav">
+
+<div>🏠<br>Home</div>
+
+<div>🌾<br>Farm</div>
+
+<div class="scan-btn">📈</div>
+
+<div>👥<br>Community</div>
+
+<div>👤<br>Profile</div>
+
+</div>
+<script>
+
+async function analyzeMarket(){
+
+    try{
+
+        const response = await fetch(
+            "http://127.0.0.1:8000/api/market/"
+        );
+
+        const data = await response.json();
+
+        document.getElementById("price").innerText =
+            "₹" + data.price;
+
+        document.getElementById("futurePrice").innerText =
+            "₹" + Math.round(data.price * 1.10);
+
+        document.getElementById("demand").innerText =
+            data.trend === "Rising"
+            ? "High"
+            : "Medium";
+
+        document.getElementById("profit").innerText =
+            data.trend === "Rising"
+            ? "Excellent"
+            : "Good";
+
+        document.getElementById("time").innerText =
+            "Next 2 Weeks";
+
+        document.getElementById("recommendation").innerText =
+            data.trend === "Rising"
+            ? "Hold crop for better market price."
+            : "Consider selling now.";
+
+        document.getElementById("result").style.display =
+            "block";
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "Cannot connect to Market API"
+        );
+
+    }
+
+}
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+
+</script>
+
+
+</body>
+</html>

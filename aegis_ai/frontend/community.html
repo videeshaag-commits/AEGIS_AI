@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI Community</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+rgba(0,0,0,.55),
+rgba(0,0,0,.55)
+),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854");
+
+background-size:cover;
+background-position:center;
+min-height:100vh;
+padding:30px;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:35px;
+font-weight:700;
+color:#4ade80;
+}
+
+.header{
+padding:30px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:45px;
+color:#4ade80;
+}
+
+.create-post{
+padding:25px;
+margin-bottom:25px;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:15px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.15);
+color:white;
+resize:none;
+outline:none;
+}
+
+textarea::placeholder{
+color:#ddd;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:12px;
+background:#16a34a;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#15803d;
+}
+
+.posts{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.post{
+padding:20px;
+}
+
+.post-header{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+}
+
+.avatar{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#16a34a;
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:bold;
+}
+
+.actions{
+margin-top:15px;
+display:flex;
+gap:20px;
+}
+
+.action-btn{
+cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+
+<div class="logo">
+🌱 Aegis'AI
+</div>
+
+<div>
+👥 Community
+</div>
+
+</div>
+
+<div class="header glass">
+
+<h1>👥 Farmer Community</h1>
+
+<p>
+Share knowledge, ask questions and learn from other farmers.
+</p>
+
+</div>
+
+<div class="create-post glass">
+
+<h2>Create Post</h2>
+
+<textarea
+id="postInput"
+placeholder="Share your farming experience...">
+</textarea>
+
+<button onclick="createPost()">
+➕ Post
+</button>
+
+</div>
+
+<div class="posts" id="posts">
+
+<!-- Sample Post -->
+
+<div class="post glass">
+
+<div class="post-header">
+
+<div class="avatar">
+R
+</div>
+
+<div>
+<b>Ramesh Kumar</b><br>
+<small>Rice Farmer</small>
+</div>
+
+</div>
+
+<p>
+My rice crop has started flowering. Any suggestions for fertilizer application?
+</p>
+
+<div class="actions">
+
+<div class="action-btn">
+❤️ 12
+</div>
+
+<div class="action-btn">
+💬 5
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function createPost(){
+
+let input =
+document.getElementById("postInput");
+
+if(input.value.trim() === ""){
+
+alert("Please write something");
+
+return;
+
+}
+
+let posts =
+document.getElementById("posts");
+
+let newPost = document.createElement("div");
+
+newPost.className =
+"post glass";
+
+newPost.innerHTML =
+
+`
+<div class="post-header">
+
+<div class="avatar">
+U
+</div>
+
+<div>
+<b>You</b><br>
+<small>Farmer</small>
+</div>
+
+</div>
+
+<p>${input.value}</p>
+
+<div class="actions">
+
+<div class="action-btn">
+❤️ 0
+</div>
+
+<div class="action-btn">
+💬 0
+</div>
+
+</div>
+`;
+
+posts.prepend(newPost);
+
+input.value = "";
+
+}
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+
+</script>
+
+</body>
+</html>
+

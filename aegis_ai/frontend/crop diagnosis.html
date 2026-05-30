@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis'AI Crop Diagnosis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600')
+center/cover fixed;
+
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:25px;
+box-shadow:0 8px 32px rgba(0,0,0,.2);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:20px;
+}
+
+.logo{
+font-size:35px;
+font-weight:700;
+color:#4ade80;
+}
+
+.controls{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.language{
+padding:10px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,.1);
+color:white;
+}
+
+.notification{
+font-size:24px;
+cursor:pointer;
+}
+
+.main{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.upload-card,
+.result-card,
+.history-card{
+padding:25px;
+}
+
+.upload-box{
+border:2px dashed rgba(255,255,255,.3);
+padding:40px;
+text-align:center;
+border-radius:20px;
+margin-top:20px;
+}
+
+.preview{
+width:100%;
+max-height:300px;
+object-fit:cover;
+border-radius:15px;
+margin-top:15px;
+display:none;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+.btn{
+flex:1;
+padding:15px;
+border:none;
+border-radius:15px;
+background:#16a34a;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+padding:20px;
+background:rgba(22,163,74,.2);
+border-radius:15px;
+}
+
+.result h2{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+.history-list{
+margin-top:15px;
+max-height:300px;
+overflow:auto;
+}
+
+.history-item{
+padding:15px;
+margin-bottom:10px;
+background:rgba(255,255,255,.08);
+border-radius:12px;
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:80px;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(20px);
+display:flex;
+justify-content:space-around;
+align-items:center;
+}
+
+.scan-btn{
+width:70px;
+height:70px;
+border-radius:50%;
+background:#16a34a;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+margin-top:-40px;
+}
+
+.ai-btn{
+position:fixed;
+right:20px;
+bottom:100px;
+width:60px;
+height:60px;
+border-radius:50%;
+background:#16a34a;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+}
+
+@media(max-width:900px){
+.main{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+
+<div class="logo">🌱 Aegis'AI</div>
+
+<div class="controls">
+
+<select class="language">
+<option>English</option>
+<option>ಕನ್ನಡ</option>
+<option>हिन्दी</option>
+<option>తెలుగు</option>
+<option>தமிழ்</option>
+</select>
+
+<div class="notification">🔔</div>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="upload-card glass">
+
+<h2>📷 Crop Diagnosis</h2>
+
+<div class="upload-box">
+
+<input type="file" id="imageInput" accept="image/*">
+
+<img id="preview" class="preview">
+
+</div>
+
+<div class="buttons">
+
+<button class="btn" onclick="document.getElementById('imageInput').click()">
+Upload Image
+</button>
+
+<button class="btn" onclick="startVoice()">
+🎤 Voice
+</button>
+
+</div>
+
+<div class="result">
+
+<h2>Disease Detection</h2>
+
+<p id="disease">Upload a crop image</p>
+
+<p id="confidence">Confidence: --%</p>
+</div>
+
+</div>
+
+<div>
+
+<div class="result-card glass">
+
+<h2>🤖 AI Recommendations</h2>
+
+<ul id="recommendation">
+<li>View Treatment Details</li>
+</ul>
+
+</div>
+
+<br>
+
+<div class="history-card glass">
+
+<h2>📜 Disease History</h2>
+
+<div class="history-list" id="historyList">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="ai-btn">
+🤖
+</div>
+
+<div class="bottom-nav">
+
+<div>🏠<br>Home</div>
+<div>🌾<br>Farm</div>
+
+<div class="scan-btn">
+📷
+</div>
+
+<div>👥<br>Community</div>
+<div>👤<br>Profile</div>
+
+</div>
+
+<script>
+
+const imageInput =
+document.getElementById("imageInput");
+
+const preview =
+document.getElementById("preview");
+
+imageInput.addEventListener(
+"change",
+async function(){
+
+const file=this.files[0];
+
+if(!file){
+return;
+}
+
+preview.src=
+URL.createObjectURL(file);
+
+preview.style.display="block";
+
+const formData=
+new FormData();
+
+formData.append(
+"file",
+file
+);
+
+try{
+
+document.getElementById("disease")
+.innerText="Scanning...";
+
+document.getElementById("confidence")
+.innerText="Please wait";
+
+const response=
+ await fetch(
+"http://127.0.0.1:8000/api/disease/predict",
+{
+method:"POST",
+body:formData
+}
+);
+
+const data=
+await response.json();
+
+if(response.ok){
+
+document.getElementById("disease")
+.innerText=
+data.disease;
+
+document.getElementById("confidence")
+.innerText=
+"Confidence: "+
+data.confidence+
+"%";
+
+document.getElementById(
+"recommendation"
+).innerHTML=`
+<li>Monitor affected plants</li>
+<li>Follow disease treatment guidelines</li>
+<li>Improve crop management practices</li>
+`;
+
+saveHistory(
+data.disease
+);
+
+}else{
+
+document.getElementById("disease")
+.innerText=
+"Prediction Failed";
+
+document.getElementById("confidence")
+.innerText=
+data.detail ||
+"Server Error";
+
+}
+
+}catch(error){
+
+console.error(error);
+
+document.getElementById("disease")
+.innerText=
+"Backend Not Reachable";
+
+document.getElementById("confidence")
+.innerText=
+"Check FastAPI Server";
+
+}
+
+});
+
+function saveHistory(disease){
+
+let history=
+JSON.parse(
+localStorage.getItem("history")
+)||[];
+
+history.push({
+disease:disease,
+date:new Date().toLocaleString()
+});
+
+localStorage.setItem(
+"history",
+JSON.stringify(history)
+);
+
+loadHistory();
+
+}
+
+function loadHistory(){
+
+let history=
+JSON.parse(
+localStorage.getItem("history")
+)||[];
+
+const container=
+document.getElementById("historyList");
+
+container.innerHTML="";
+
+[...history]
+.reverse()
+.forEach(item=>{
+
+container.innerHTML+=`
+<div class="history-item">
+<strong>${item.disease}</strong><br>
+${item.date}
+</div>
+`;
+
+});
+
+}
+
+loadHistory();
+
+function startVoice(){
+
+if(!('webkitSpeechRecognition' in window)){
+alert("Voice recognition not supported");
+return;
+}
+
+const recognition=
+new webkitSpeechRecognition();
+
+recognition.lang="en-US";
+
+recognition.start();
+
+recognition.onresult=function(event){
+
+const speech=
+event.results[0][0].transcript;
+
+alert("Voice Query: "+speech);
+
+};
+
+}
+
+
+</script>
+
+</body>
+</html>

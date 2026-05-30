@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI - Pest Detection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600')
+center center/cover fixed;
+
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+/* Glass Effect */
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:25px;
+box-shadow:0 8px 32px rgba(0,0,0,.25);
+}
+
+/* Navbar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:20px;
+
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border-radius:25px;
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+color:#4ade80;
+}
+
+.right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.language{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:white;
+color:black;
+font-weight:600;
+cursor:pointer;
+}
+
+.notification{
+position:relative;
+width:45px;
+height:45px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(255,255,255,.08);
+border-radius:50%;
+font-size:22px;
+cursor:pointer;
+}
+
+.badge{
+position:absolute;
+top:5px;
+right:5px;
+width:18px;
+height:18px;
+background:red;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:10px;
+}
+
+/* Hero */
+
+.hero{
+padding:30px;
+margin-bottom:20px;
+}
+
+.hero h1{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+/* Main Grid */
+
+.container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-bottom:120px;
+}
+
+.card{
+padding:25px;
+}
+
+/* Upload */
+
+.upload-box{
+margin-top:20px;
+padding:40px;
+border:2px dashed rgba(255,255,255,.25);
+border-radius:20px;
+text-align:center;
+}
+
+.upload-box input{
+margin-top:15px;
+}
+
+.preview{
+width:100%;
+max-height:300px;
+object-fit:cover;
+border-radius:15px;
+margin-top:15px;
+display:none;
+}
+
+/* Buttons */
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+.btn{
+flex:1;
+padding:15px;
+border:none;
+border-radius:15px;
+background:#16a34a;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+/* Results */
+
+.result-box{
+margin-top:20px;
+padding:20px;
+background:rgba(255,255,255,.08);
+border-radius:15px;
+}
+
+.result-box p{
+margin:10px 0;
+font-size:18px;
+}
+
+.highlight{
+color:#4ade80;
+font-weight:bold;
+}
+
+/* History */
+
+.history-item{
+background:rgba(255,255,255,.08);
+padding:15px;
+border-radius:12px;
+margin-top:10px;
+}
+
+/* Bottom Nav */
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:80px;
+
+background:rgba(0,0,0,.65);
+
+backdrop-filter:blur(20px);
+
+display:flex;
+justify-content:space-around;
+align-items:center;
+
+z-index:999;
+}
+
+.bottom-nav div{
+text-align:center;
+cursor:pointer;
+}
+
+/* Scan Button */
+
+.scan-btn{
+width:70px;
+height:70px;
+
+border-radius:50%;
+
+background:#16a34a;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+
+margin-top:-40px;
+
+box-shadow:0 0 20px rgba(22,163,74,.8);
+}
+
+/* AI Button */
+
+.ai-btn{
+position:fixed;
+right:20px;
+bottom:100px;
+
+width:60px;
+height:60px;
+
+border-radius:50%;
+
+background:#16a34a;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:28px;
+
+cursor:pointer;
+
+box-shadow:0 0 20px rgba(22,163,74,.8);
+}
+
+@media(max-width:900px){
+
+.container{
+grid-template-columns:1fr;
+}
+
+.logo{
+font-size:24px;
+}
+
+.navbar{
+padding:15px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar glass">
+
+<div class="logo">
+🌱 Aegis'AI
+</div>
+
+<div class="right">
+
+<select class="language">
+<option>English</option>
+<option>ಕನ್ನಡ</option>
+<option>हिन्दी</option>
+<option>తెలుగు</option>
+<option>தமிழ்</option>
+</select>
+
+<div class="notification">
+🔔
+<span class="badge">3</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- Hero -->
+
+<div class="hero glass">
+
+<h1>🐛 Pest Detection System</h1>
+
+<p>
+Upload a crop image and let Aegis'AI identify pests and provide treatment recommendations.
+</p>
+
+</div>
+
+<div class="container">
+
+<!-- Upload Section -->
+
+<div class="card glass">
+
+<h2>📷 Upload Pest Image</h2>
+
+<div class="upload-box">
+
+<input
+type="file"
+id="imageInput"
+accept="image/*">
+
+<img
+id="preview"
+class="preview">
+
+</div>
+
+<div class="buttons">
+
+<button
+class="btn"
+onclick="scanPest()">
+
+📷 Scan Pest
+
+</button>
+
+<button
+class="btn"
+onclick="startVoice()">
+
+🎤 Voice
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Result Section -->
+
+<div class="card glass">
+
+<h2>🔍 Detection Result</h2>
+
+<div class="result-box">
+
+<p>
+Pest:
+<span
+class="highlight"
+id="pestName">
+
+No Scan Yet
+
+</span>
+</p>
+
+<p>
+Severity:
+<span
+class="highlight"
+id="severity">
+
+--
+
+</span>
+</p>
+
+<p>
+Confidence:
+<span
+class="highlight"
+id="confidence">
+
+--
+
+</span>
+</p>
+
+</div>
+
+<br>
+
+<h2>🤖 AI Recommendations</h2>
+
+<ul id="tips">
+
+<li>
+View Prevention Tips 
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- History -->
+
+<div class="card glass">
+
+<h2>📜 Pest Detection History</h2>
+
+<div id="historyList">
+
+</div>
+
+</div>
+
+<!-- AI Button -->
+
+<div class="ai-btn">
+🤖
+</div>
+
+<!-- Bottom Navigation -->
+
+<div class="bottom-nav">
+
+<div>
+🏠<br>Home
+</div>
+
+<div>
+🌾<br>Farm
+</div>
+
+<div class="scan-btn">
+📷
+</div>
+
+<div>
+👥<br>Community
+</div>
+
+<div>
+👤<br>Profile
+</div>
+
+</div>
+
+<script>
+
+const imageInput =
+document.getElementById("imageInput");
+
+const preview =
+document.getElementById("preview");
+
+imageInput.addEventListener(
+"change",
+function(){
+
+const file =
+this.files[0];
+
+if(file){
+
+preview.src =
+URL.createObjectURL(file);
+
+preview.style.display =
+"block";
+
+}
+
+}
+);
+
+function scanPest(){
+
+const pests = [
+
+"Fall Armyworm",
+"Aphids",
+"Spider Mite",
+"Grasshopper",
+"Termites",
+"Whitefly",
+"Leaf Miner"
+
+];
+
+const pest =
+pests[
+Math.floor(
+Math.random()*pests.length
+)
+];
+
+document.getElementById(
+"pestName"
+).innerText = pest;
+
+document.getElementById(
+"severity"
+).innerText = "Medium";
+
+document.getElementById(
+"confidence"
+).innerText = "92%";
+
+document.getElementById(
+"tips"
+).innerHTML =
+
+`
+<li>Apply Neem Oil Spray</li>
+<li>Remove infected leaves</li>
+<li>Use biological pest control</li>
+<li>Monitor crop daily</li>
+<li>Avoid excessive moisture</li>
+`;
+
+saveHistory(pest);
+
+}
+
+function saveHistory(pest){
+
+let history =
+
+JSON.parse(
+localStorage.getItem(
+"pestHistory"
+)
+) || [];
+
+history.push({
+
+pest:pest,
+
+date:new Date()
+.toLocaleString()
+
+});
+
+localStorage.setItem(
+
+"pestHistory",
+
+JSON.stringify(history)
+
+);
+
+loadHistory();
+
+}
+
+function loadHistory(){
+
+let history =
+
+JSON.parse(
+localStorage.getItem(
+"pestHistory"
+)
+) || [];
+
+const container =
+
+document.getElementById(
+"historyList"
+);
+
+container.innerHTML = "";
+
+history.reverse()
+.forEach(item=>{
+
+container.innerHTML +=
+
+`
+<div class="history-item">
+
+<strong>
+${item.pest}
+</strong>
+
+<br>
+
+${item.date}
+
+</div>
+`;
+
+});
+
+}
+
+function startVoice(){
+
+if(
+!('webkitSpeechRecognition'
+in window)
+){
+
+alert(
+"Voice recognition not supported"
+);
+
+return;
+
+}
+
+const recognition =
+new webkitSpeechRecognition();
+
+recognition.lang =
+"en-US";
+
+recognition.start();
+
+recognition.onresult =
+function(event){
+
+const text =
+
+event.results[0][0]
+.transcript;
+
+alert(
+"Voice Query: " + text
+);
+
+};
+
+}
+
+loadHistory();
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+
+</script>
+
+</body>
+</html>

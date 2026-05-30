@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI - Soil Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600")
+center center/cover fixed;
+
+min-height:100vh;
+
+padding:20px;
+
+color:white;
+}
+
+.glass{
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.1);
+
+border-radius:25px;
+
+box-shadow:0 8px 32px rgba(0,0,0,.25);
+}
+
+/* Navbar */
+
+/* Navbar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 30px;
+
+margin-bottom:25px;
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(20px);
+
+-webkit-backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,0.12);
+
+border-radius:25px;
+
+box-shadow:0 8px 32px rgba(0,0,0,.15);
+}
+
+.logo{
+font-size:34px;
+font-weight:700;
+color:#4ade80;
+}
+
+.right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+/* Language Dropdown */
+
+.language{
+padding:10px 15px;
+
+border:none;
+
+outline:none;
+
+border-radius:10px;
+
+background:white;
+
+color:black;
+
+font-weight:600;
+
+cursor:pointer;
+}
+
+.language option{
+background:white;
+color:black;
+}
+
+/* Notification */
+
+.notification{
+position:relative;
+
+width:45px;
+height:45px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+border-radius:50%;
+
+font-size:22px;
+
+cursor:pointer;
+}
+
+.badge{
+position:absolute;
+
+top:5px;
+right:5px;
+
+width:18px;
+height:18px;
+
+background:#ef4444;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:10px;
+
+font-weight:bold;
+
+color:white;
+}
+
+select{
+
+padding:10px;
+
+border:none;
+
+border-radius:10px;
+
+background:rgba(255,255,255,.1);
+
+color:white;
+}
+
+select option{
+color:transparent;
+}
+
+/* Hero */
+
+.hero{
+
+padding:30px;
+
+margin-bottom:20px;
+}
+
+.hero h1{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+/* Form */
+
+.form-card{
+
+padding:30px;
+
+margin-bottom:20px;
+}
+
+.form-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:15px;
+}
+
+input{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+background:rgba(255,255,255,.1);
+
+color:white;
+}
+
+input::placeholder{
+color:#ddd;
+}
+
+button{
+
+margin-top:20px;
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:15px;
+
+background:#16a34a;
+
+color:white;
+
+font-size:18px;
+
+font-weight:600;
+
+cursor:pointer;
+}
+
+/* Result */
+
+.result{
+
+display:none;
+
+padding:30px;
+
+margin-top:20px;
+}
+
+.score{
+
+font-size:60px;
+
+font-weight:bold;
+
+color:#4ade80;
+
+text-align:center;
+
+margin:20px 0;
+}
+
+.crop{
+
+text-align:center;
+
+font-size:40px;
+
+font-weight:700;
+
+margin-bottom:20px;
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:15px;
+
+margin-top:20px;
+}
+
+.small-card{
+
+padding:20px;
+}
+
+.small-card h3{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+ul{
+padding-left:20px;
+}
+
+li{
+margin-bottom:10px;
+}
+
+/* Bottom Nav */
+
+.bottom-nav{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+height:80px;
+
+background:rgba(0,0,0,.6);
+
+backdrop-filter:blur(20px);
+
+display:flex;
+
+justify-content:space-around;
+
+align-items:center;
+}
+
+.scan-btn{
+
+width:70px;
+height:70px;
+
+background:#16a34a;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:30px;
+
+margin-top:-35px;
+}
+
+.ai-btn{
+
+position:fixed;
+
+right:20px;
+
+bottom:100px;
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+background:#16a34a;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:28px;
+}
+.upload-section{
+
+padding:25px;
+
+margin-bottom:20px;
+
+text-align:center;
+
+}
+
+.upload-section h2{
+
+color:#4ade80;
+
+margin-bottom:10px;
+
+}
+
+.upload-section p{
+
+color:#ddd;
+
+margin-bottom:15px;
+
+}
+
+#scanResult{
+
+display:none;
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+
+<div class="logo">
+🌱 Aegis'AI
+</div>
+
+<div class="right">
+
+<select>
+<option>English</option>
+<option>ಕನ್ನಡ</option>
+<option>हिन्दी</option>
+<option>తెలుగు</option>
+<option>தமிழ்</option>
+</select>
+
+<div style="font-size:24px;">🔔</div>
+
+</div>
+
+</div>
+
+<div class="hero glass">
+
+<h1>🌱 Soil Intelligence System</h1>
+
+<p>
+Enter your soil parameters and get AI-powered crop recommendations.
+</p>
+
+</div>
+<div class="glass upload-section">
+
+<h2>📄 AI Soil Report Scanner</h2>
+
+<p>
+Upload a laboratory soil report and let Aegis'AI automatically analyze it.
+</p>
+
+<input
+type="file"
+id="soilReport"
+accept=".pdf,.jpg,.jpeg,.png"
+hidden>
+
+<button onclick="document.getElementById('soilReport').click()">
+📄 Upload Soil Report
+</button>
+
+</div>
+
+<div class="form-card glass" id="manualForm">
+
+<h2>Enter Soil Information</h2>
+
+<br>
+
+<div class="form-grid">
+
+<input type="number" id="ph" placeholder="pH Value (0-14)">
+
+<input type="number" id="nitrogen" placeholder="Nitrogen (%)">
+
+<input type="number" id="phosphorus" placeholder="Phosphorus (%)">
+
+<input type="number" id="potassium" placeholder="Potassium (%)">
+
+<input type="number" id="moisture" placeholder="Moisture (%)">
+
+<input type="number" id="temp" placeholder="Temperature (°C)">
+
+</div>
+
+<button onclick="analyzeSoil()">
+Analyze Soil
+</button>
+
+</div>
+
+<div class="result glass" id="result">
+
+<h2 style="text-align:center;">
+Soil Health Analysis
+</h2>
+<div class="result glass" id="scanResult">
+
+<h2 style="text-align:center;">
+📊 AI Soil Report Analysis
+</h2>
+
+<div class="score" id="soilScore">
+92%
+</div>
+
+<div class="crop" id="bestCropScan">
+🌾 Rice
+</div>
+
+<div class="cards">
+
+<div class="small-card glass">
+<h3>🌱 Soil Health</h3>
+<p id="soilHealth">Excellent</p>
+</div>
+
+<div class="small-card glass">
+<h3>🧪 Fertilizer</h3>
+<p id="fertilizer">
+Urea + Organic Compost
+</p>
+</div>
+
+<div class="small-card glass">
+<h3>🌾 Recommended Crop</h3>
+<p id="cropRecommendation">
+Rice, Maize
+</p>
+</div>
+
+<div class="small-card glass">
+<h3>📈 AI Confidence</h3>
+<p>95%</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="score" id="score">
+90%
+</div>
+
+<div class="crop" id="bestCrop">
+🌾 Rice
+</div>
+
+<div class="cards">
+
+<div class="small-card glass">
+
+<h3>Best Crop</h3>
+
+<p id="bestCropText">
+Rice
+</p>
+
+</div>
+
+<div class="small-card glass">
+
+<h3>Suitable Crops</h3>
+
+<p id="otherCrops">
+Maize, Ragi, Groundnut
+</p>
+
+</div>
+
+<div class="small-card glass">
+
+<h3>AI Suggestions</h3>
+
+<ul id="suggestions">
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="ai-btn">
+🤖
+</div>
+
+<div class="bottom-nav">
+
+<div>🏠<br>Home</div>
+
+<div>🌾<br>Farm</div>
+
+<div class="scan-btn">
+📷
+</div>
+
+<div>👥<br>Community</div>
+
+<div>👤<br>Profile</div>
+
+</div>
+
+<script>
+
+function analyzeSoil(){
+
+const ph =
+parseFloat(document.getElementById("ph").value);
+
+const nitrogen =
+parseFloat(document.getElementById("nitrogen").value);
+
+const phosphorus =
+parseFloat(document.getElementById("phosphorus").value);
+
+const potassium =
+parseFloat(document.getElementById("potassium").value);
+
+const moisture =
+parseFloat(document.getElementById("moisture").value);
+
+const temp =
+parseFloat(document.getElementById("temp").value);
+
+if(
+isNaN(ph) ||
+isNaN(nitrogen) ||
+isNaN(phosphorus) ||
+isNaN(potassium) ||
+isNaN(moisture) ||
+isNaN(temp)
+){
+alert("Please fill all fields");
+return;
+}
+
+let crop = "";
+let crops = "";
+let tips = [];
+
+if(ph >= 6 && ph <= 7.5 && moisture >= 60){
+
+crop = "🌾 Rice";
+
+crops =
+"Maize, Sugarcane, Groundnut";
+
+tips = [
+"Maintain moisture above 60%",
+"Add organic compost",
+"Monitor pH monthly"
+];
+
+}
+else if(ph > 5.5 && nitrogen > 40){
+
+crop = "🌽 Maize";
+
+crops =
+"Ragi, Wheat, Millet";
+
+tips = [
+"Increase phosphorus slightly",
+"Apply balanced fertilizer",
+"Maintain proper irrigation"
+];
+
+}
+else{
+
+crop = "🌱 Ragi";
+
+crops =
+"Millet, Groundnut, Pulses";
+
+tips = [
+"Improve soil fertility",
+"Use organic manure",
+"Increase nitrogen content"
+];
+
+}
+
+let score = Math.min(
+100,
+Math.round(
+(ph*10)+
+(nitrogen/2)+
+(phosphorus/2)+
+(potassium/2)
+)
+);
+
+document.getElementById("score")
+.innerText = score + "%";
+
+document.getElementById("bestCrop")
+.innerText = crop;
+
+document.getElementById("bestCropText")
+.innerText = crop;
+
+document.getElementById("otherCrops")
+.innerText = crops;
+
+let suggestionList =
+document.getElementById("suggestions");
+
+suggestionList.innerHTML = "";
+
+tips.forEach(tip=>{
+
+suggestionList.innerHTML +=
+`<li>${tip}</li>`;
+
+});
+
+document.getElementById("result")
+.style.display="block";
+
+}
+document.getElementById("soilReport")
+.addEventListener("change", async function () {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8000/upload-soil-report",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const result = await response.json();
+
+        console.log(result);
+        alert("File uploaded successfully!");
+
+        document.getElementById("scanResult").style.display = "block";
+
+    } catch (error) {
+        console.error(error);
+        alert("Upload failed!");
+    }
+});
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+</script>
+</body>
+</html>

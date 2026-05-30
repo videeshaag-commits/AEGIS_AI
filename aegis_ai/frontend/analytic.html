@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis'AI Analytics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+rgba(0,0,0,.55),
+rgba(0,0,0,.55)
+),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854");
+
+background-size:cover;
+background-position:center;
+
+min-height:100vh;
+padding:30px;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:35px;
+font-weight:700;
+color:#4ade80;
+}
+
+.header{
+padding:30px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.header h1{
+color:#4ade80;
+font-size:45px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+padding:25px;
+text-align:center;
+}
+
+.card h2{
+font-size:40px;
+color:#4ade80;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:18px;
+}
+
+.summary{
+margin-top:25px;
+padding:25px;
+}
+
+.summary h2{
+color:#4ade80;
+margin-bottom:15px;
+}
+
+.summary p{
+font-size:18px;
+line-height:1.8;
+}
+
+@media(max-width:768px){
+
+.header h1{
+font-size:32px;
+}
+
+.logo{
+font-size:28px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+<div class="logo">🌱 Aegis'AI</div>
+</div>
+
+<div class="header glass">
+<h1>📊 Farm Analytics</h1>
+<p>AI-powered farm performance insights</p>
+</div>
+
+<div class="cards">
+
+<div class="card glass">
+<h2>92%</h2>
+<p>🌾 Crop Health</p>
+</div>
+
+<div class="card glass">
+<h2>85%</h2>
+<p>🌱 Soil Health</p>
+</div>
+
+<div class="card glass">
+<h2>88%</h2>
+<p>💧 Water Efficiency</p>
+</div>
+
+<div class="card glass">
+<h2>4.5</h2>
+<p>🚜 Tons/Acre Yield</p>
+</div>
+
+</div>
+
+<div class="summary glass">
+
+<h2>📈 AI Summary</h2>
+
+<p>
+✅ Crop health is excellent.<br>
+✅ Soil nutrients are sufficient.<br>
+✅ Irrigation efficiency is above average.<br>
+✅ Expected yield is 4.5 tons per acre.<br>
+✅ Estimated profit: ₹54,000.<br>
+✅ Disease risk is currently low.
+</p>
+
+</div>
+
+</body>
+</html>
+<script>
+    const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+</script>
+```

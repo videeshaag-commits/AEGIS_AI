@@ -1,0 +1,8 @@
+{
+  "city": "Mysore",
+  "temperature": 29,
+  "humidity": 70,
+  "condition": "Cloudy",
+  "wind_speed": 12,
+  "rainfall": 15
+}

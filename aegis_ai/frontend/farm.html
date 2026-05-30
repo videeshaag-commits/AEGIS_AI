@@ -1,0 +1,192 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI - Farm Map</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+rgba(0,0,0,.55),
+rgba(0,0,0,.55)
+),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854");
+
+background-size:cover;
+background-position:center;
+min-height:100vh;
+padding:30px;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:35px;
+font-weight:700;
+color:#4ade80;
+}
+
+.header{
+padding:30px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:45px;
+color:#4ade80;
+margin-bottom:10px;
+}
+
+.map-container{
+padding:25px;
+margin-bottom:25px;
+}
+
+.map{
+height:450px;
+border-radius:20px;
+overflow:hidden;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+padding:20px;
+text-align:center;
+}
+
+.card h2{
+font-size:35px;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:16px;
+}
+
+@media(max-width:768px){
+
+.header h1{
+font-size:32px;
+}
+
+.logo{
+font-size:28px;
+}
+
+.map{
+height:300px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+
+<div class="logo">
+🌱 Aegis'AI
+</div>
+
+<div>
+🗺️ Farm Map
+</div>
+
+</div>
+
+<div class="header glass">
+
+<h1>🗺️ Farm Monitoring Map</h1>
+
+<p>
+Visualize farm location, crop zones and irrigation areas
+</p>
+
+</div>
+
+<div class="map-container glass">
+
+<div class="map">
+
+<iframe
+width="100%"
+height="100%"
+frameborder="0"
+style="border:0"
+src="https://maps.google.com/maps?q=Bangalore&t=&z=13&ie=UTF8&iwloc=&output=embed"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</div>
+
+<div class="info-grid">
+
+<div class="card glass">
+<h2>🌾</h2>
+<p>Crop Zone A - Rice Field</p>
+</div>
+
+<div class="card glass">
+<h2>💧</h2>
+<p>Irrigation Area Monitoring</p>
+</div>
+
+<div class="card glass">
+<h2>🐛</h2>
+<p>Disease & Pest Tracking</p>
+</div>
+
+<div class="card glass">
+<h2>🌤️</h2>
+<p>Weather-Based Alerts</p>
+</div>
+
+</div>
+<script>
+    const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+</script>
+
+</body>
+</html>
+```

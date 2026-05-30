@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI - Yield Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+rgba(0,0,0,0.6),
+rgba(0,0,0,0.6)
+),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854");
+
+background-size:cover;
+background-position:center;
+
+min-height:100vh;
+
+padding:30px;
+
+color:white;
+}
+
+/* GLASS EFFECT */
+
+.glass{
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,0.12);
+
+border-radius:25px;
+
+box-shadow:0 8px 32px rgba(0,0,0,.3);
+
+}
+
+/* NAVBAR */
+
+.navbar{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 30px;
+
+margin-bottom:25px;
+}
+
+.logo{
+
+font-size:35px;
+font-weight:700;
+color:#4ade80;
+
+}
+
+/* HEADER */
+
+.header{
+
+padding:35px;
+
+margin-bottom:25px;
+
+text-align:center;
+}
+
+.header h1{
+
+font-size:50px;
+margin-bottom:10px;
+color:#4ade80;
+}
+
+.header p{
+
+font-size:18px;
+color:#ddd;
+}
+
+/* FORM */
+
+.form-container{
+
+padding:30px;
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:20px;
+}
+
+.input-group{
+
+display:flex;
+flex-direction:column;
+}
+
+label{
+
+margin-bottom:8px;
+font-weight:600;
+}
+
+input,
+select{
+
+padding:14px;
+
+border:none;
+
+border-radius:12px;
+
+background:rgba(255,255,255,.15);
+
+color:white;
+
+outline:none;
+
+font-size:15px;
+}
+
+input::placeholder{
+color:#ddd;
+}
+
+option{
+color:black;
+}
+
+/* BUTTON */
+
+.predict-btn{
+
+margin-top:25px;
+
+width:100%;
+
+padding:15px;
+
+font-size:18px;
+
+background:#16a34a;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+color:white;
+
+font-weight:600;
+
+transition:.3s;
+}
+
+.predict-btn:hover{
+
+background:#15803d;
+
+transform:scale(1.02);
+}
+
+/* RESULT */
+
+.result{
+
+display:none;
+
+margin-top:30px;
+
+padding:25px;
+}
+
+.result h2{
+
+color:#4ade80;
+margin-bottom:15px;
+}
+
+.result p{
+
+margin-bottom:12px;
+font-size:18px;
+line-height:1.7;
+}
+
+/* TABLE */
+
+.comparison-table{
+
+width:100%;
+
+margin-top:25px;
+
+border-collapse:collapse;
+
+overflow:hidden;
+
+border-radius:20px;
+
+}
+
+.comparison-table th{
+
+background:#16a34a;
+
+padding:18px;
+
+font-size:20px;
+
+text-align:center;
+
+color:white;
+}
+
+.comparison-table td{
+
+padding:18px;
+
+text-align:center;
+
+background:rgba(255,255,255,.06);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+font-size:17px;
+}
+
+.comparison-table tr:hover td{
+
+background:rgba(255,255,255,.1);
+
+}
+
+/* FOOTER */
+
+.footer{
+
+margin-top:30px;
+
+text-align:center;
+
+color:#ddd;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.header h1{
+font-size:35px;
+}
+
+.logo{
+font-size:28px;
+}
+
+.comparison-table{
+font-size:14px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar glass">
+
+<div class="logo">
+🌱 Aegis'AI
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<div class="header glass">
+
+<h1>Yield Prediction</h1>
+
+<p>
+Predict crop production using AI optimization and smart farming analysis
+</p>
+
+</div>
+
+<!-- FORM -->
+
+<div class="form-container glass">
+
+<div class="grid">
+
+<div class="input-group">
+<label>Crop Type</label>
+
+<select id="crop">
+
+<option>Rice</option>
+<option>Maize</option>
+<option>Wheat</option>
+<option>Tomato</option>
+<option>Sugarcane</option>
+
+</select>
+</div>
+
+<div class="input-group">
+<label>Land Area (Acres)</label>
+<input type="number" id="area" placeholder="Land Area">
+</div>
+
+<div class="input-group">
+<label>Water Usage (Liters)</label>
+<input type="number" id="water" placeholder="Water Used">
+</div>
+
+<div class="input-group">
+<label>Fertilizer Used (Kg)</label>
+<input type="number" id="fertilizer" placeholder="Fertilizer Used">
+</div>
+
+<div class="input-group">
+<label>Pesticide Used (Liters)</label>
+<input type="number" id="pesticide" placeholder="Pesticide Used">
+</div>
+
+<div class="input-group">
+<label>Temperature (°C)</label>
+<input type="number" id="temperature" placeholder="Temperature">
+</div>
+
+<div class="input-group">
+<label>Rainfall (mm)</label>
+<input type="number" id="rainfall" placeholder="Rainfall">
+</div>
+
+<div class="input-group">
+<label>Soil Fertility Score (0-100)</label>
+<input type="number" id="soil" placeholder="Soil Fertility">
+</div>
+
+</div>
+
+<button class="predict-btn" onclick="predictYield()">
+🤖 Predict Yield
+</button>
+
+<!-- RESULT -->
+
+<div class="result glass" id="result">
+
+<h2>🤖 AI Resource Optimization Report</h2>
+
+<p id="yieldOutput"></p>
+
+<p id="profitOutput"></p>
+
+<p id="recommendation"></p>
+
+<hr style="margin:20px 0;opacity:.3;">
+
+<p id="optimizedYield"></p>
+
+<p id="optimizedProfit"></p>
+
+<p id="waterSaving"></p>
+
+<p id="fertilizerSaving"></p>
+
+<p id="pesticideSaving"></p>
+
+<p id="idealTemp"></p>
+
+<p id="idealRain"></p>
+
+<p id="idealWater"></p>
+
+<!-- COMPARISON TABLE -->
+
+<h2 style="margin-top:30px;">
+📊 AI Optimization Comparison
+</h2>
+
+<table class="comparison-table">
+
+<tr>
+
+<th>Parameter</th>
+
+<th>Current Usage</th>
+
+<th>AI Recommended</th>
+
+</tr>
+
+<tr>
+
+<td>💧 Water</td>
+
+<td id="currentWater"></td>
+
+<td id="optimizedWaterTable"></td>
+
+</tr>
+
+<tr>
+
+<td>🧪 Fertilizer</td>
+
+<td id="currentFertilizer"></td>
+
+<td id="optimizedFertilizerTable"></td>
+
+</tr>
+
+<tr>
+
+<td>🐛 Pesticide</td>
+
+<td id="currentPesticide"></td>
+
+<td id="optimizedPesticideTable"></td>
+
+</tr>
+
+<tr>
+
+<td>🌾 Yield</td>
+
+<td id="currentYieldTable"></td>
+
+<td id="optimizedYieldTable"></td>
+
+</tr>
+
+<tr>
+
+<td>💰 Profit</td>
+
+<td id="currentProfitTable"></td>
+
+<td id="optimizedProfitTable"></td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="footer">
+© 2026 Aegis'AI – Smart Agriculture Platform
+</div>
+
+</div>
+
+<script>
+
+function predictYield(){
+
+/* GET VALUES */
+
+let crop =
+document.getElementById("crop").value;
+
+let area =
+parseFloat(document.getElementById("area").value) || 1;
+
+let water =
+parseFloat(document.getElementById("water").value) || 0;
+
+let fertilizer =
+parseFloat(document.getElementById("fertilizer").value) || 0;
+
+let pesticide =
+parseFloat(document.getElementById("pesticide").value) || 0;
+
+let temperature =
+parseFloat(document.getElementById("temperature").value) || 0;
+
+let rainfall =
+parseFloat(document.getElementById("rainfall").value) || 0;
+
+let soil =
+parseFloat(document.getElementById("soil").value) || 0;
+
+/* AI REQUIREMENTS */
+
+let suitableTemp = "";
+let suitableRain = "";
+let requiredWater = "";
+
+if(crop=="Rice"){
+
+suitableTemp = "24°C - 30°C";
+suitableRain = "150mm - 300mm";
+requiredWater = "1200 Liters";
+
+}
+
+else if(crop=="Maize"){
+
+suitableTemp = "18°C - 27°C";
+suitableRain = "80mm - 150mm";
+requiredWater = "800 Liters";
+
+}
+
+else if(crop=="Wheat"){
+
+suitableTemp = "15°C - 25°C";
+suitableRain = "50mm - 100mm";
+requiredWater = "600 Liters";
+
+}
+
+else if(crop=="Tomato"){
+
+suitableTemp = "20°C - 27°C";
+suitableRain = "60mm - 120mm";
+requiredWater = "700 Liters";
+
+}
+
+else if(crop=="Sugarcane"){
+
+suitableTemp = "26°C - 32°C";
+suitableRain = "150mm - 250mm";
+requiredWater = "1500 Liters";
+
+}
+
+/* AI SCORE */
+
+ let score =
+(
+soil * 0.5 +
+rainfall * 0.3 +
+temperature * 0.2
+);
+
+/* CURRENT YIELD */
+
+let currentYield =
+(score / 12).toFixed(2);
+let cropRate = 15000;
+
+if(crop==="Rice") cropRate=18000;
+if(crop==="Maize") cropRate=14000;
+if(crop==="Wheat") cropRate=16000;
+if(crop==="Tomato") cropRate=25000;
+if(crop==="Sugarcane") cropRate=20000;
+
+let currentProfit =
+(currentYield * cropRate * area)
+.toFixed(0);
+
+/* AI OPTIMIZATION */
+
+let optimizedWater =
+Math.round(water * 0.85);
+
+let optimizedFertilizer =
+Math.round(fertilizer * 0.90);
+
+let optimizedPesticide =
+Math.round(pesticide * 0.80);
+
+let optimizedYieldValue =
+(parseFloat(currentYield) * 1.20).toFixed(2);
+
+let optimizedProfitValue =
+(parseFloat(currentProfit) * 1.30).toFixed(0);
+
+/* WEATHER AI */
+
+let weatherAdvice = "";
+
+if(temperature > 35){
+
+weatherAdvice +=
+"🔥 High temperature detected. Increase irrigation.<br>";
+
+}
+
+if(rainfall < 50){
+
+weatherAdvice +=
+"☁ Low rainfall predicted. AI recommends water conservation.<br>";
+
+}
+
+if(rainfall > 200){
+
+weatherAdvice +=
+"🌧 Heavy rainfall expected. Reduce irrigation usage.<br>";
+
+}
+
+/* SHOW RESULT */
+
+document.getElementById("result")
+.style.display = "block";
+
+/* REPORT */
+
+document.getElementById("yieldOutput")
+.innerHTML =
+"🌾 Current Yield Prediction: <b>"
++ currentYield +
+" Tons/Acre</b>";
+
+document.getElementById("profitOutput")
+.innerHTML =
+"💰 Estimated Current Profit: ₹"
++ currentProfit;
+
+document.getElementById("recommendation")
+.innerHTML =
+"🤖 AI recommends optimizing water, fertilizer and pesticide usage for maximum productivity.<br><br>"
++ weatherAdvice;
+
+document.getElementById("optimizedYield")
+.innerHTML =
+"🚀 AI Optimized Yield: <b>"
++ optimizedYieldValue +
+" Tons/Acre</b>";
+
+document.getElementById("optimizedProfit")
+.innerHTML =
+"💵 Optimized Profit Prediction: ₹"
++ optimizedProfitValue;
+
+document.getElementById("waterSaving")
+.innerHTML =
+"💧 Recommended Water Saving: "
++ (water - optimizedWater)
++ " Liters";
+
+document.getElementById("fertilizerSaving")
+.innerHTML =
+"🧪 Recommended Fertilizer Reduction: "
++ (fertilizer - optimizedFertilizer)
++ " Kg";
+
+document.getElementById("pesticideSaving")
+.innerHTML =
+"🐛 Recommended Pesticide Reduction: "
++ (pesticide - optimizedPesticide)
++ " Liters";
+
+document.getElementById("idealTemp")
+.innerHTML =
+"🌡 Suitable Temperature for "
++ crop +
+": <b>" + suitableTemp + "</b>";
+
+document.getElementById("idealRain")
+.innerHTML =
+"🌧 Required Rainfall for "
++ crop +
+": <b>" + suitableRain + "</b>";
+
+document.getElementById("idealWater")
+.innerHTML =
+"💧 AI Recommended Water Need: <b>"
++ requiredWater +
+"</b>";
+
+/* TABLE DATA */
+
+document.getElementById("currentWater")
+.innerHTML =
+water + " Liters";
+
+document.getElementById("optimizedWaterTable")
+.innerHTML =
+optimizedWater + " Liters";
+
+document.getElementById("currentFertilizer")
+.innerHTML =
+fertilizer + " Kg";
+
+document.getElementById("optimizedFertilizerTable")
+.innerHTML =
+optimizedFertilizer + " Kg";
+
+document.getElementById("currentPesticide")
+.innerHTML =
+pesticide + " Liters";
+
+document.getElementById("optimizedPesticideTable")
+.innerHTML =
+optimizedPesticide + " Liters";
+
+document.getElementById("currentYieldTable")
+.innerHTML =
+currentYield + " Tons/Acre";
+
+document.getElementById("optimizedYieldTable")
+.innerHTML =
+optimizedYieldValue + " Tons/Acre";
+
+document.getElementById("currentProfitTable")
+.innerHTML =
+"₹" + currentProfit;
+
+document.getElementById("optimizedProfitTable")
+.innerHTML =
+"₹" + optimizedProfitValue;
+
+}
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+
+</script>
+
+</body>
+</html>

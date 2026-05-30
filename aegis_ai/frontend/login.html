@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis'AI Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    background:url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1920")
+    no-repeat center center/cover;
+}
+
+/* Dark Overlay */
+
+body::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.25);
+    backdrop-filter:blur(8px);
+    z-index:-1;
+}
+
+/* Main Container */
+
+.container{
+    width:900px;
+    height:550px;
+
+    background:rgba(255,255,255,0.12);
+
+    border:1px solid rgba(255,255,255,0.25);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 8px 32px rgba(0,0,0,0.35);
+
+    display:flex;
+    overflow:hidden;
+}
+
+/* Left Side */
+
+.left{
+    flex:1;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    padding:40px;
+    text-align:center;
+
+    color:white;
+}
+
+.left h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.left p{
+    font-size:16px;
+    line-height:1.8;
+    max-width:350px;
+}
+
+/* Right Side */
+
+.right{
+    flex:1;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+.form-box{
+    width:100%;
+    max-width:350px;
+}
+
+.logo{
+    text-align:center;
+    font-size:35px;
+    font-weight:700;
+    color:white;
+    margin-bottom:10px;
+}
+
+.form-box h2{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+}
+
+/* Inputs */
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    color:white;
+    margin-bottom:8px;
+}
+
+.input-group input{
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    background:rgba(255,255,255,0.15);
+
+    color:white;
+
+    border-radius:12px;
+
+    outline:none;
+}
+
+.input-group input::placeholder{
+    color:rgba(255,255,255,0.8);
+}
+
+.input-group input:focus{
+    border:1px solid #4ade80;
+}
+
+/* Login Button */
+
+.login-btn{
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    background:#16a34a;
+
+    color:white;
+
+    font-size:16px;
+    font-weight:600;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+    background:#15803d;
+}
+
+/* Divider */
+
+.divider{
+    text-align:center;
+    color:white;
+    margin:20px 0;
+    position:relative;
+}
+
+.divider::before{
+    content:"";
+    position:absolute;
+    width:40%;
+    height:1px;
+    background:rgba(255,255,255,0.4);
+    left:0;
+    top:50%;
+}
+
+.divider::after{
+    content:"";
+    position:absolute;
+    width:40%;
+    height:1px;
+    background:rgba(255,255,255,0.4);
+    right:0;
+    top:50%;
+}
+
+/* Social Buttons */
+
+.social{
+    display:flex;
+    gap:10px;
+}
+
+.social button{
+    flex:1;
+
+    padding:12px;
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    background:rgba(255,255,255,0.15);
+
+    color:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+.social button:hover{
+    background:rgba(255,255,255,0.25);
+}
+
+/* Footer Text */
+
+.extra{
+    margin-top:20px;
+    text-align:center;
+    color:white;
+}
+
+.extra a{
+    color:#4ade80;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.container{
+    width:95%;
+    height:auto;
+    flex-direction:column;
+}
+
+.left{
+    padding:30px;
+}
+
+.left h1{
+    font-size:36px;
+}
+
+.right{
+    padding:25px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Left Side -->
+
+    <div class="left">
+
+        <h1>🌱 Aegis'AI</h1>
+
+        <p>
+            Smart Agriculture Intelligence Platform powered by
+            Artificial Intelligence, Crop Monitoring,
+            Disease Detection, Soil Analysis,
+            Smart Irrigation and Yield Prediction.
+        </p>
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="right">
+
+        <div class="form-box">
+
+            <div class="logo">
+                Aegis'AI
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input
+    id="email"
+    type="email"
+    placeholder="Enter your email"
+    required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                   <input
+    id="password"
+    type="password"
+    placeholder="Enter your password"
+    required>
+                </div>
+
+               <button type="submit" class="login-btn">
+    Login
+</button>
+            </form>
+
+            <div class="divider">
+                OR
+            </div>
+
+            <div class="social">
+                <button>Google</button>
+                <button>Microsoft</button>
+            </div>
+
+            <div class="extra">
+                Don't have an account?
+                <a href="register.html">Register</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const email =
+        document.getElementById("email").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    try{
+
+        const response = await fetch(
+            "http://localhost:8000/api/auth/login",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    email:email,
+                    password:password
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if(response.ok){
+
+            
+
+            window.location.href="home.html";
+
+        }else{
+
+            alert(
+                data.detail ||
+                data.message ||
+                "Login Failed"
+            );
+
+        }
+
+    }catch(error){
+
+       
+
+    }
+
+});
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+
+</script>
+
+</body>
+</html>

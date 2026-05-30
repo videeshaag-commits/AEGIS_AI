@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+rgba(0,0,0,.55),
+rgba(0,0,0,.55)
+),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854");
+
+background-size:cover;
+background-position:center;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:20px;
+}
+
+/* Glass Card */
+
+.glass{
+
+width:500px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.15);
+
+border-radius:25px;
+
+padding:30px;
+
+color:white;
+
+box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+/* Header */
+
+.logo{
+
+text-align:center;
+
+font-size:40px;
+
+font-weight:700;
+
+color:#4ade80;
+
+margin-bottom:20px;
+}
+
+.profile-pic{
+
+width:120px;
+height:120px;
+
+border-radius:50%;
+
+background:#16a34a;
+
+margin:auto;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:50px;
+font-weight:bold;
+
+margin-bottom:20px;
+}
+
+.input-group{
+
+margin-bottom:15px;
+}
+
+label{
+
+display:block;
+
+margin-bottom:6px;
+
+font-weight:500;
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+background:rgba(255,255,255,.15);
+
+color:white;
+
+font-size:15px;
+}
+
+input::placeholder{
+color:#ddd;
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:#16a34a;
+
+color:white;
+
+font-size:17px;
+
+font-weight:600;
+
+cursor:pointer;
+
+margin-top:15px;
+}
+
+button:hover{
+
+background:#15803d;
+}
+
+.success{
+
+text-align:center;
+
+margin-top:15px;
+
+color:#4ade80;
+
+font-weight:600;
+}
+
+</style>
+</head>
+<body>
+
+<div class="glass">
+
+<div class="logo">
+🌱 Aegis'AI
+</div>
+
+<div class="profile-pic" id="profileIcon">
+A
+</div>
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter email">
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="text" id="phone" placeholder="Enter phone number">
+</div>
+
+<div class="input-group">
+<label>Location</label>
+<input type="text" id="location" placeholder="Enter location">
+</div>
+
+<button onclick="saveProfile()">
+Update Profile
+</button>
+
+<div class="success" id="msg"></div>
+
+</div>
+
+<script>
+
+// Load Existing Data
+
+window.onload = function(){
+
+let data =
+JSON.parse(
+localStorage.getItem("aegisProfile")
+);
+
+if(data){
+
+document.getElementById("name").value =
+data.name || "";
+
+document.getElementById("email").value =
+data.email || "";
+
+document.getElementById("phone").value =
+data.phone || "";
+
+document.getElementById("location").value =
+data.location || "";
+
+document.getElementById("profileIcon").innerHTML =
+data.name.charAt(0).toUpperCase();
+
+}
+
+};
+
+// Save Profile
+
+function saveProfile(){
+
+let name =
+document.getElementById("name").value;
+
+let email =
+document.getElementById("email").value;
+
+let phone =
+document.getElementById("phone").value;
+
+let location =
+document.getElementById("location").value;
+
+let profileData = {
+
+name:name,
+email:email,
+phone:phone,
+location:location
+
+};
+
+localStorage.setItem(
+"aegisProfile",
+JSON.stringify(profileData)
+);
+
+document.getElementById("profileIcon")
+.innerHTML =
+name.charAt(0).toUpperCase();
+
+document.getElementById("msg")
+.innerHTML =
+"✅ Profile Updated Successfully";
+
+}
+const lang =
+localStorage.getItem("selectedLanguage") || "en";
+
+console.log("Selected Language:",lang);
+
+</script>
+
+</body>
+</html>

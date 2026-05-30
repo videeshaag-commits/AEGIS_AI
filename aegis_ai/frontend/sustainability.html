@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aegis'AI - Sustainability</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600')
+center/cover fixed;
+
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:25px;
+box-shadow:0 8px 32px rgba(0,0,0,.25);
+}
+
+/* Navbar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+margin-bottom:20px;
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+color:#4ade80;
+}
+
+.right{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.language{
+padding:10px;
+border:none;
+border-radius:10px;
+background:white;
+color:black;
+font-weight:600;
+}
+
+.notification{
+font-size:24px;
+}
+
+/* Hero */
+
+.hero{
+padding:30px;
+margin-bottom:20px;
+}
+
+.hero h1{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+/* Form */
+
+.form-card{
+padding:30px;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+color:#4ade80;
+font-weight:600;
+}
+
+input,
+select{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:12px;
+background:white;
+color:black;
+font-size:16px;
+font-weight:600;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:none;
+border-radius:15px;
+background:#16a34a;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+/* Results */
+
+.result{
+display:none;
+padding:30px;
+margin-bottom:120px;
+}
+
+.score{
+font-size:70px;
+font-weight:bold;
+text-align:center;
+color:#4ade80;
+}
+
+.badge{
+text-align:center;
+font-size:28px;
+margin:15px 0;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.card{
+padding:20px;
+}
+
+.card h3{
+color:#4ade80;
+margin-bottom:10px;
+}
+
+ul{
+padding-left:20px;
+}
+
+li{
+margin-bottom:10px;
+}
+
+/* Bottom Nav */
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:80px;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(20px);
+
+display:flex;
+justify-content:space-around;
+align-items:center;
+}
+
+.scan-btn{
+width:70px;
+height:70px;
+background:#16a34a;
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+
+margin-top:-35px;
+}
+
+.ai-btn{
+position:fixed;
+right:20px;
+bottom:100px;
+
+width:60px;
+height:60px;
+
+border-radius:50%;
+background:#16a34a;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:28px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar glass">
+
+<div class="logo">
+🌍 Aegis'AI
+</div>
+
+<div class="right">
+
+<select class="language">
+<option>English</option>
+<option>ಕನ್ನಡ</option>
+<option>हिन्दी</option>
+<option>తెలుగు</option>
+</select>
+
+<div class="notification">🔔</div>
+
+</div>
+
+</div>
+
+<div class="hero glass">
+
+<h1>🌍 Sustainability Analyzer</h1>
+
+<p>
+Measure environmental impact and receive AI-powered sustainability recommendations.
+</p>
+
+</div>
+
+<div class="form-card glass">
+
+<h2>Farm Information</h2>
+
+<br>
+
+<div class="grid">
+
+<div>
+<label>💧 Water Usage (Liters)</label>
+<input type="number" id="water">
+</div>
+
+<div>
+<label>🌱 Fertilizer Usage (kg)</label>
+<input type="number" id="fertilizer">
+</div>
+
+<div>
+<label>🐛 Pesticide Usage (kg)</label>
+<input type="number" id="pesticide">
+</div>
+
+<div>
+<label>🌾 Farm Area (Acres)</label>
+<input type="number" id="area">
+</div>
+
+<div>
+<label>🌿 Organic Farming</label>
+<select id="organic">
+<option>No</option>
+<option>Yes</option>
+</select>
+</div>
+
+<div>
+<label>☀ Solar Energy Used</label>
+<select id="solar">
+<option>No</option>
+<option>Yes</option>
+</select>
+</div>
+
+</div>
+
+<button onclick="analyzeSustainability()">
+Analyze Sustainability
+</button>
+
+</div>
+
+<div class="result glass" id="result">
+
+<h2 style="text-align:center;">
+Sustainability Report
+</h2>
+
+<div class="score" id="score">
+85%
+</div>
+
+<div class="badge" id="badge">
+🥇 Gold Farmer
+</div>
+
+<div class="cards">
+
+<div class="card glass">
+<h3>💧 Water Efficiency</h3>
+<p id="waterEfficiency">Good</p>
+</div>
+
+<div class="card glass">
+<h3>🌍 Carbon Footprint</h3>
+<p id="carbon">Low</p>
+</div>
+
+<div class="card glass">
+<h3>🌱 Soil Impact</h3>
+<p id="soilImpact">Healthy</p>
+</div>
+
+<div class="card glass">
+<h3>🤖 AI Suggestions</h3>
+<ul id="tips"></ul>
+</div>
+
+</div>
+
+</div>
+
+<div class="ai-btn">
+🤖
+</div>
+
+<div class="bottom-nav">
+
+<div>🏠<br>Home</div>
+<div>🌾<br>Farm</div>
+
+<div class="scan-btn">
+🌍
+</div>
+
+<div>👥<br>Community</div>
+<div>👤<br>Profile</div>
+
+</div>
+
+<script>
+
+function analyzeSustainability(){
+
+let water =
+parseFloat(document.getElementById("water").value);
+
+let fertilizer =
+parseFloat(document.getElementById("fertilizer").value);
+
+let pesticide =
+parseFloat(document.getElementById("pesticide").value);
+
+let area =
+parseFloat(document.getElementById("area").value);
+
+let organic =
+document.getElementById("organic").value;
+
+let solar =
+document.getElementById("solar").value;
+
+if(
+isNaN(water) ||
+isNaN(fertilizer) ||
+isNaN(pesticide) ||
+isNaN(area)
+){
+alert("Please fill all fields");
+return;
+}
+
+let score = 100;
+
+score -= water/500;
+score -= fertilizer/10;
+score -= pesticide*2;
+
+if(organic==="Yes") score += 10;
+if(solar==="Yes") score += 10;
+
+score = Math.max(0,Math.min(100,Math.round(score)));
+
+let badge = "";
+
+if(score>=90){
+badge="🌱 Green Champion";
+}
+else if(score>=75){
+badge="🥇 Gold Farmer";
+}
+else if(score>=50){
+badge="🥈 Silver Farmer";
+}
+else{
+badge="🥉 Bronze Farmer";
+}
+
+document.getElementById("score").innerText =
+score + "%";
+
+document.getElementById("badge").innerText =
+badge;
+
+document.getElementById("waterEfficiency").innerText =
+water < 3000 ? "Excellent" :
+water < 6000 ? "Good" : "Poor";
+
+document.getElementById("carbon").innerText =
+solar==="Yes" ? "Low" : "Medium";
+
+document.getElementById("soilImpact").innerText =
+organic==="Yes" ? "Healthy" : "Moderate";
+
+document.getElementById("tips").innerHTML = `
+<li>Use drip irrigation to save water.</li>
+<li>Reduce pesticide usage where possible.</li>
+<li>Add organic compost to improve soil health.</li>
+<li>Consider solar-powered irrigation pumps.</li>
+`;
+
+document.getElementById("result").style.display =
+"block";
+
+}
+
+
+</script>
+
+</body>
+</html>
